@@ -1871,7 +1871,7 @@ export default {
 		 */
 		getSubnameForRecipient(option) {
 			if (option.source && option.source === 'groups') {
-				return ''
+				return this.t('mail', 'Group - all members will receive this message')
 			}
 
 			if (option.label === option.email) {
