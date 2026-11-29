@@ -112,7 +112,11 @@
 								:max="1"
 								@option:selecting="addTag($event, 'from')"
 								@option:deselecting="removeTag($event, 'from')"
-								@search="searchRecipients($event)" />
+								@search="searchRecipients($event)">
+								<template #option="option">
+									<span>{{ option.label === option.email ? option.email : option.label + ' (' + option.email + ')' }}</span>
+								</template>
+							</NcSelect>
 						</div>
 					</div>
 
@@ -136,7 +140,11 @@
 								:preserveSearch="true"
 								@option:selecting="addTag($event, 'to')"
 								@option:deselecting="removeTag($event, 'to')"
-								@search="searchRecipients($event)" />
+								@search="searchRecipients($event)">
+								<template #option="option">
+									<span>{{ option.label === option.email ? option.email : option.label + ' (' + option.email + ')' }}</span>
+								</template>
+							</NcSelect>
 						</div>
 					</div>
 
@@ -160,7 +168,11 @@
 								:preserveSearch="true"
 								@option:selecting="addTag($event, 'cc')"
 								@option:deselecting="removeTag($event, 'cc')"
-								@search="searchRecipients($event)" />
+								@search="searchRecipients($event)">
+								<template #option="option">
+									<span>{{ option.label === option.email ? option.email : option.label + ' (' + option.email + ')' }}</span>
+								</template>
+							</NcSelect>
 						</div>
 					</div>
 
@@ -184,7 +196,11 @@
 								:preserveSearch="true"
 								@option:selecting="addTag($event, 'bcc')"
 								@option:deselecting="removeTag($event, 'bcc')"
-								@search="searchRecipients($event)" />
+								@search="searchRecipients($event)">
+								<template #option="option">
+									<span>{{ option.label === option.email ? option.email : option.label + ' (' + option.email + ')' }}</span>
+								</template>
+							</NcSelect>
 						</div>
 					</div>
 
