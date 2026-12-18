@@ -276,6 +276,9 @@
 				:placeholder="t('mail', 'Subject …')"
 				@input="saveDraftDebounced">
 		</div>
+		<div v-if="displayGroupPrivacyWarning" class="warning noreply-warning" role="alert">
+			{{ t('mail', 'All recipients can see the email addresses of group members in To or Cc. Move the group to Bcc to hide these addresses.') }}
+		</div>
 		<div v-if="noReply" class="warning noreply-warning">
 			{{ t('mail', 'This message came from a noreply address so your reply will probably not be read.') }}
 		</div>
@@ -1079,6 +1082,11 @@ export default {
 		textBlocks() {
 			return this.mainStore.getSharedTextBlocks()?.map((textBlock) => ({ title: textBlock.title, content: textBlock.content }))
 				.concat(this.mainStore.getMyTextBlocks().map((textBlock) => ({ title: textBlock.title, content: textBlock.content })))
+		},
+
+		displayGroupPrivacyWarning() {
+			const isGroup = (recipient) => recipient.source === 'groups'
+			return this.selectTo.some(isGroup) || this.selectCc.some(isGroup)
 		},
 
 		displayMissingToWarning() {
